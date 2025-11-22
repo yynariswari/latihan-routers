@@ -16,16 +16,17 @@ const EditTodo = ({ todos, setTodos }) => {
     }
   }, [todoToEdit]);
 
+  if (!todoToEdit) return <p>Todo tidak ditemukan!</p>;
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    const updatedTodos = todos.map((t) =>
-      t.id === parseInt(id) ? { ...t, title, description } : t
+    setTodos(
+      todos.map((t) =>
+        t.id === parseInt(id) ? { ...t, title, description } : t
+      )
     );
-    setTodos(updatedTodos);
     navigate("/");
   };
-
-  if (!todoToEdit) return <p>Todo tidak ditemukan!</p>;
 
   return (
     <div>

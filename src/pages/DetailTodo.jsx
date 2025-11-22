@@ -4,7 +4,6 @@ import { useParams, Link } from "react-router-dom";
 const DetailTodo = ({ todos }) => {
   const { id } = useParams();
   const todo = todos.find((t) => t.id === parseInt(id));
-
   if (!todo) return <p>Todo tidak ditemukan!</p>;
 
   return (

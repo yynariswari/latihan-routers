@@ -8,13 +8,8 @@ const CreateTodo = ({ todos, setTodos }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const newTodo = {
-      id: todos.length + 1,
-      title,
-      description,
-    };
-    setTodos([...todos, newTodo]);
-    navigate("/"); // kembali ke Home
+    setTodos([...todos, { id: todos.length + 1, title, description }]);
+    navigate("/");
   };
 
   return (
@@ -22,7 +17,6 @@ const CreateTodo = ({ todos, setTodos }) => {
       <h1>Create Todo</h1>
       <form onSubmit={handleSubmit}>
         <input
-          type="text"
           placeholder="Title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
